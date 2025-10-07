@@ -27,7 +27,11 @@ class Contacto{
         this.#numero=numero;
         this.#nombre=nombre;
     }
-    
+
+  esIgual(otroContacto) {
+        return this.#nombre.toLowerCase() === otroContacto.nombre.toLowerCase();
+    }
+
 }
 
 class Agenda {
