@@ -41,4 +41,48 @@ class Agenda {
         this.tamano = 10;
     }
 
+    existeContacto(c) {
+        return this.contactos.some(contacto => contacto.esIgual(c));
+    }
+
+    agendaLlena() {
+        return this.contactos.length >= this.tamanoMaximo;
+    }
+
+    aniadirContacto(c) {
+        if (this.existeContacto(c)) {
+            console.log(`❌ ERROR: El contacto con el nombre "${c.nombre}" ya existe en la agenda.`);
+            alert(`❌ ERROR: El contacto con el nombre "${c.nombre}" ya existe en la agenda.`);
+        } else if (this.agendaLlena()) {
+            console.log("❌ ERROR: La agenda está llena. No se puede añadir más contactos.");
+            alert("❌ ERROR: La agenda está llena. No se puede añadir más contactos.");
+        } else {
+            this.contactos.push(c);
+            console.log(`✅ Contacto "${c.nombre}" añadido correctamente.`);
+        }
+    }
+
+    listarContactos() {
+        if (this.contactos.length === 0) {
+            const mensaje = "ℹ️ La agenda está vacía.";
+            console.log(mensaje);
+            return;
+        }
+
+        console.log("Lista de contactos:");
+        this.contactos.forEach(c => console.log(`Nombre: ${c.nombre}, Teléfono: ${c.telefono}`));
+    }
+
+     buscarContacto(nombre) {
+        const contactoEncontrado = this.contactos.find(c => c.nombre.toLowerCase() === nombre.toLowerCase());
+        if (contactoEncontrado) {
+            const mensaje = `✅ Contacto encontrado: Nombre: ${contactoEncontrado.nombre}, Teléfono: ${contactoEncontrado.telefono}`;
+            console.log(mensaje);
+            
+        } else {
+            const mensaje = `❌ Contacto no encontrado: No existe un contacto con el nombre "${nombre}".`;
+            console.log(mensaje);
+        }
+    }
+
 }
