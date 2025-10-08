@@ -93,11 +93,11 @@ class Agenda {
 
   buscarContacto(nombre) {
     const contactoEncontrado = this.contactos.find(
-      (c) => c.nombre.toLowerCase() === nombre.toLowerCase()
-    );
+            (c) => c.getNombre().toLowerCase() === nombre.toLowerCase()
+        );
     if (contactoEncontrado) {
       console.log(
-        `✅ Contacto encontrado: Nombre: ${contactoEncontrado.nombre}, Teléfono: ${contactoEncontrado.telefono}`
+        `✅ Contacto encontrado:  ${contactoEncontrado.toString()}}`
       );
     } else {
       console.log(
@@ -107,34 +107,33 @@ class Agenda {
   }
 
   eliminarContacto(c) {
-    const nombreBuscado = c.nombre.toLowerCase();
+    const nombreBuscado = c.getNombre().toLowerCase();
     const indiceContacto = this.contactos.findIndex(
-      (contacto) => contacto.nombre.toLowerCase() === nombreBuscado
+      (contacto) => contacto.getNombre().toLowerCase() === nombreBuscado
     );
 
     if (indiceContacto !== -1) {
       this.contactos.splice(indiceContacto, 1);
       console.log(
-        `Contacto eliminado: Nombre: ${c.nombre}, Teléfono: ${c.telefono}`
+        `Contacto eliminado: Nombre: ${c.getNombre()}, Teléfono: ${c.getNumero()}`
       );
     } else {
-      console.log(`El contacto no existe en la agenda: Nombre: ${c.nombre}`);
+      console.log(`El contacto no existe en la agenda: Nombre: ${c.getNombre()}`);
     }
   }
 
   huecosLibres() {
-    this.contactos.tamanoMaximo - this.contactos.length();
+     return this.tamanoMaximo - this.contactos.length;
   }
 }
 
 function menu() {
-  let tamano = parseInt(
+  let tamanoInput = parseInt(
     prompt(
       "Introduce el tamaño mximo de la agenda (dejar vacio toma el valor por defecto: 10):"
     )
   );
-
-  tamano = tamano ? tamanoMaximo : undefined;
+let tamano = tamanoInput ? parseInt(tamanoInput) : 10;
 
   if (isNaN(tamano) || tamano <= 0) {
     tamano = 10;
@@ -146,7 +145,7 @@ function menu() {
   const agenda = new Agenda(tamano);
 
   let opcion = "";
-  while ((opcion = 6)) {
+  while (opcion !== 6) {
     opcion = parseInt(
       prompt(
         `\n--- Agenda Telefónica ---
@@ -197,7 +196,6 @@ function menu() {
         if (nombreBusqueda) {
           agenda.buscarContacto(nombreBusqueda);
         }
-        existeContacto();
         break;
 
       case 4:
