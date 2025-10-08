@@ -19,82 +19,192 @@ Crea un menú con opciones que serán seleccionadas por el usuario usando un pro
 las salidas de las operaciones seleccionadas por el usuario se pueden mostrar en pantalla y  por consola.
 */
 
-class Contacto{
-    #numero
-    #nombre
+class Contacto {
+  #numero;
+  #nombre;
 
-    constructor(numero, nombre){
-        this.#numero=numero;
-        this.#nombre=nombre;
-    }
+  constructor(numero, nombre) {
+    this.#numero = numero;
+    this.#nombre = nombre;
+  }
 
   esIgual(otroContacto) {
-        return this.#nombre.toLowerCase() === otroContacto.nombre.toLowerCase();
-    }
-
+    return this.#nombre.toLowerCase() === otroContacto.nombre.toLowerCase();
+  }
 }
 
 class Agenda {
-    
-    constructor(tamano) {
-        this.contactos = [];
-        this.tamano = 10;
+  constructor(tamano) {
+    this.contactos = [];
+    this.tamano = 10;
+  }
+
+  existeContacto(c) {
+    return this.contactos.some((contacto) => contacto.esIgual(c));
+  }
+
+  agendaLlena() {
+    return this.contactos.length >= this.tamanoMaximo;
+  }
+
+  aniadirContacto(c) {
+    if (this.existeContacto(c)) {
+      console.log(
+        `❌ ERROR: El contacto con el nombre "${c.nombre}" ya existe en la agenda.`
+      );
+    } else if (this.agendaLlena()) {
+      console.log(
+        "❌ ERROR: La agenda esta llena. No se puede añadir mas contactos."
+      );
+    } else {
+      this.contactos.push(c);
+      console.log(`✅ Contacto "${c.nombre}" añadido correctamente.`);
+    }
+  }
+
+  listarContactos() {
+    if (this.contactos.length === 0) {
+      const mensaje = "ℹ️ La agenda esta vacia.";
+      console.log(mensaje);
+      return;
     }
 
-    existeContacto(c) {
-        return this.contactos.some(contacto => contacto.esIgual(c));
+    console.log("Lista de contactos:");
+    this.contactos.forEach((c) =>
+      console.log(`Nombre: ${c.nombre}, Teléfono: ${c.telefono}`)
+    );
+  }
+
+  buscarContacto(nombre) {
+    const contactoEncontrado = this.contactos.find(
+      (c) => c.nombre.toLowerCase() === nombre.toLowerCase()
+    );
+    if (contactoEncontrado) {
+      console.log(
+        `✅ Contacto encontrado: Nombre: ${contactoEncontrado.nombre}, Teléfono: ${contactoEncontrado.telefono}`
+      );
+    } else {
+      console.log(
+        `❌ Contacto no encontrado: No existe un contacto con el nombre "${nombre}".`
+      );
+    }
+  }
+
+  eliminarContacto(c) {
+    const nombreBuscado = c.nombre.toLowerCase();
+    const indiceContacto = this.contactos.findIndex(
+      (contacto) => contacto.nombre.toLowerCase() === nombreBuscado
+    );
+
+    if (indiceContacto !== -1) {
+      this.contactos.splice(indiceContacto, 1);
+      console.log(
+        `Contacto eliminado: Nombre: ${c.nombre}, Teléfono: ${c.telefono}`
+      );
+    } else {
+      console.log(`El contacto no existe en la agenda: Nombre: ${c.nombre}`);
+    }
+  }
+
+  huecosLibres() {
+    this.contactos.tamanoMaximo - this.contactos.length();
+  }
+}
+
+function menu() {
+  let tamano = parseInt(
+    prompt(
+      "Introduce el tamaño mximo de la agenda (dejar vacio toma el valor por defecto: 10):"
+    )
+  );
+
+  if (isNaN(tamano) || tamano <= 0) {
+    tamano = 10;
+    console.log(
+      "Tamaño invalido o no especificado. Usando tamaño por defecto: 10"
+    );
+  }
+
+  const agenda = new Agenda(tamano);
+
+  let opcion = '';
+  while ((opcion = '6')) {
+    opcion = parseInt(
+      prompt(
+        `\n--- Agenda Telefónica ---
+1. Añadir contacto
+2. Listar contactos
+3. Buscar contacto por nombre
+4. Eliminar contacto
+5. Ver huecos libres
+6. Salir
+\nIntroduce la opción (1-6):`
+      )
+    );
+    if (opcion === null) {
+      opcion = '6';
     }
 
-    agendaLlena() {
-        return this.contactos.length >= this.tamanoMaximo;
+    switch(opcion){
+        case '1' :
+            //agregar contacto
+            const nombre = prompt( `CREAR NUEVO CONTACTO: \nIntroduce el nombre del nuevo contacto: `);
+            const telefono = prompt( `Introduce su numero de telefono: `);
+
+           if (nombre && telefono) {
+                    const nuevoContacto = new Contacto(nombre, telefono);
+                    agenda.aniadirContacto(nuevoContacto);
+                } else {
+                    alert("❌ Nombre y teléfono son obligatorios para añadir un contacto.");
+                    console.log("❌ Nombre y teléfono son obligatorios para añadir un contacto.");
+                }
+                break;
+        
+        case '2':
+            //listar contactos
+            agenda.listarContactos();
+        
+        case '3':
+            //buscar contacto
+            const nombreBusqueda = prompt(`Introduce el nombre del contacto que deseas buscar: `);
+                if (nombreBusqueda) {
+                    Agenda.buscarContacto(nombreBusqueda);
+                }
+                existeContacto()
+                break;
+
+        case '4': 
+        // eliminar contacto
+                const nombreEliminar = prompt("Introduce el nombre del contacto a eliminar:");
+                if (nombreEliminar) {
+                    const contactoAEliminar = new Contacto(nombreEliminar, ""); 
+                    agenda.eliminarContacto(contactoAEliminar);
+                }
+                break;
+        
+        case '5': 
+        //  huecos libres 
+                const libres = agenda.huecosLibres();
+                if (agenda.agendaLlena()) {
+                    const msgLlena = "✅ La agenda está completamente llena (0 huecos disponibles).";
+                    console.log(msgLlena);
+                } else {
+                    const msgLibres = `ℹ️ Quedan ${libres} huecos libres en la agenda.`;
+                    console.log(msgLibres);
+                }
+                break;
+
+        case '6': 
+        // salir
+                alert("¡Gracias por usar la Agenda! 👋");
+                console.log("Saliendo de la agenda telefónica...");
+                break;
+
+            default:
+                alert("Opción no válida. Por favor, introduce un número del 1 al 6.");
+                console.log("Opción no válida. Por favor, introduce un número del 1 al 6.");
+                break;
+
     }
-
-    aniadirContacto(c) {
-        if (this.existeContacto(c)) {
-            console.log(`❌ ERROR: El contacto con el nombre "${c.nombre}" ya existe en la agenda.`);
-        } else if (this.agendaLlena()) {
-            console.log("❌ ERROR: La agenda esta llena. No se puede añadir mas contactos.");
-        } else {
-            this.contactos.push(c);
-            console.log(`✅ Contacto "${c.nombre}" añadido correctamente.`);
-        }
-    }
-
-    listarContactos() {
-        if (this.contactos.length === 0) {
-            const mensaje = "ℹ️ La agenda esta vacia.";
-            console.log(mensaje);
-            return;
-        }
-
-        console.log("Lista de contactos:");
-        this.contactos.forEach(c => console.log(`Nombre: ${c.nombre}, Teléfono: ${c.telefono}`));
-    }
-
-     buscarContacto(nombre) {
-        const contactoEncontrado = this.contactos.find(c => c.nombre.toLowerCase() === nombre.toLowerCase());
-        if (contactoEncontrado) {
-            console.log(`✅ Contacto encontrado: Nombre: ${contactoEncontrado.nombre}, Teléfono: ${contactoEncontrado.telefono}`);
-            
-        } else {
-            console.log(`❌ Contacto no encontrado: No existe un contacto con el nombre "${nombre}".`);
-        }
-    }
-
-    eliminarContacto(c){
-        const nombreBuscado = c.nombre.toLowerCase();
-        const indiceContacto = this.contactos.findIndex(contacto => contacto.nombre.toLowerCase() === nombreBuscado);
-
-        if(indiceContacto !== -1){
-            this.contactos.splice(indiceContacto,1);
-            console.log(`Contacto eliminado: Nombre: ${c.nombre}, Teléfono: ${c.telefono}`);
-        } else {
-            console.log(`El contacto no existe en la agenda: Nombre: ${c.nombre}`);
-        }
-    }
-
-    huecosLibres(){
-        this.contactos.tamanoMaximo - this.contactos.length(); 
-    }
-    
+  }
 }
