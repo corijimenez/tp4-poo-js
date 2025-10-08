@@ -20,12 +20,19 @@ las salidas de las operaciones seleccionadas por el usuario se pueden mostrar en
 */
 
 class Contacto {
-  #numero;
   #nombre;
+  #numero;
 
-  constructor(numero, nombre) {
-    this.#numero = numero;
+  constructor(nombre, numero) {
     this.#nombre = nombre;
+    this.#numero = numero;
+  }
+
+  getNombre() {
+    return this.#nombre;
+  }
+  getNumero() {
+    return this.#numero;
   }
 
   esIgual(otroContacto) {
@@ -33,14 +40,16 @@ class Contacto {
   }
 
   toString() {
-        return `Nombre: ${this.#nombre}, Teléfono: ${this.#numero}`;
-    }
+    return `Nombre: ${this.#nombre}, Teléfono: ${this.#numero}`;
+  }
 }
 
 class Agenda {
   constructor(tamano) {
     this.contactos = [];
-    this.tamano = 10;
+    this.tamanoMaximo = (tamano > 0) ? tamano : 10;
+        console.log(`Agenda creada con capacidad máxima de ${this.tamanoMaximo} contactos.`);
+    
   }
 
   existeContacto(c) {
@@ -73,10 +82,13 @@ class Agenda {
       return;
     }
 
-    console.log("Lista de contactos:");
-    this.contactos.forEach((c) =>
-      console.log(`Nombre: ${c.nombre}, Teléfono: ${c.telefono}`)
-    );
+    console.log("--- Lista de Contactos ---");
+    let lista = "--- Lista de Contactos ---\n";
+    this.contactos.forEach((c, index) => {
+      const contactoStr = `${index + 1}. ${c.toString()}`;
+      console.log(contactoStr);
+      lista += contactoStr + "\n";
+    });
   }
 
   buscarContacto(nombre) {
@@ -122,6 +134,8 @@ function menu() {
     )
   );
 
+  tamano = tamano ? tamanoMaximo : undefined;
+
   if (isNaN(tamano) || tamano <= 0) {
     tamano = 10;
     console.log(
@@ -131,7 +145,7 @@ function menu() {
 
   const agenda = new Agenda(tamano);
 
-  let opcion = '';
+  let opcion = "";
   while ((opcion = 6)) {
     opcion = parseInt(
       prompt(
@@ -149,66 +163,79 @@ function menu() {
       opcion = 6;
     }
 
-    switch(opcion){
-        case 1 :
-            //agregar contacto
-            const nombre = prompt( `CREAR NUEVO CONTACTO: \nIntroduce el nombre del nuevo contacto: `);
-            const telefono = prompt( `Introduce su numero de telefono: `);
+    switch (opcion) {
+      case 1:
+        //agregar contacto
+        const nombre = prompt(
+          `CREAR NUEVO CONTACTO: \nIntroduce el nombre del nuevo contacto: `
+        );
+        const telefono = prompt(`Introduce su numero de telefono: `);
 
-           if (nombre && telefono) {
-                    const nuevoContacto = new Contacto(nombre, telefono);
-                    agenda.aniadirContacto(nuevoContacto);
-                } else {
-                    alert("❌ Nombre y teléfono son obligatorios para añadir un contacto.");
-                    console.log("❌ Nombre y teléfono son obligatorios para añadir un contacto.");
-                }
-                break;
-        
-        case 2:
-            //listar contactos
-            agenda.listarContactos();
-        
-        case 3:
-            //buscar contacto
-            const nombreBusqueda = prompt(`Introduce el nombre del contacto que deseas buscar: `);
-                if (nombreBusqueda) {
-                    Agenda.buscarContacto(nombreBusqueda);
-                }
-                existeContacto()
-                break;
+        if (nombre && telefono) {
+          const nuevoContacto = new Contacto(nombre, telefono);
+          agenda.aniadirContacto(nuevoContacto);
+        } else {
+          alert(
+            "❌ Nombre y teléfono son obligatorios para añadir un contacto."
+          );
+          console.log(
+            "❌ Nombre y teléfono son obligatorios para añadir un contacto."
+          );
+        }
+        break;
 
-        case 4: 
+      case 2:
+        //listar contactos
+        agenda.listarContactos();
+        break;
+
+      case 3:
+        //buscar contacto
+        const nombreBusqueda = prompt(
+          `Introduce el nombre del contacto que deseas buscar: `
+        );
+        if (nombreBusqueda) {
+          agenda.buscarContacto(nombreBusqueda);
+        }
+        existeContacto();
+        break;
+
+      case 4:
         // eliminar contacto
-                const nombreEliminar = prompt("Introduce el nombre del contacto a eliminar:");
-                if (nombreEliminar) {
-                    const contactoAEliminar = new Contacto(nombreEliminar, ""); 
-                    agenda.eliminarContacto(contactoAEliminar);
-                }
-                break;
-        
-        case 5: 
-        //  huecos libres 
-                const libres = agenda.huecosLibres();
-                if (agenda.agendaLlena()) {
-                    const msgLlena = "✅ La agenda está completamente llena (0 huecos disponibles).";
-                    console.log(msgLlena);
-                } else {
-                    const msgLibres = `ℹ️ Quedan ${libres} huecos libres en la agenda.`;
-                    console.log(msgLibres);
-                }
-                break;
+        const nombreEliminar = prompt(
+          "Introduce el nombre del contacto a eliminar:"
+        );
+        if (nombreEliminar) {
+          const contactoAEliminar = new Contacto(nombreEliminar, "");
+          agenda.eliminarContacto(contactoAEliminar);
+        }
+        break;
 
-        case 6: 
+      case 5:
+        //  huecos libres
+        const libres = agenda.huecosLibres();
+        if (agenda.agendaLlena()) {
+          const msgLlena =
+            "✅ La agenda está completamente llena (0 huecos disponibles).";
+          console.log(msgLlena);
+        } else {
+          const msgLibres = `ℹ️ Quedan ${libres} huecos libres en la agenda.`;
+          console.log(msgLibres);
+        }
+        break;
+
+      case 6:
         // salir
-                alert("¡Gracias por usar la Agenda! 👋");
-                console.log("Saliendo de la agenda telefónica...");
-                break;
+        alert("¡Gracias por usar la Agenda! 👋");
+        console.log("Saliendo de la agenda telefónica...");
+        break;
 
-            default:
-                alert("Opción no válida. Por favor, introduce un número del 1 al 6.");
-                console.log("Opción no válida. Por favor, introduce un número del 1 al 6.");
-                break;
-
+      default:
+        alert("Opción no válida. Por favor, introduce un número del 1 al 6.");
+        console.log(
+          "Opción no válida. Por favor, introduce un número del 1 al 6."
+        );
+        break;
     }
   }
 }
