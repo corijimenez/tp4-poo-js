@@ -52,10 +52,8 @@ class Agenda {
     aniadirContacto(c) {
         if (this.existeContacto(c)) {
             console.log(`❌ ERROR: El contacto con el nombre "${c.nombre}" ya existe en la agenda.`);
-            alert(`❌ ERROR: El contacto con el nombre "${c.nombre}" ya existe en la agenda.`);
         } else if (this.agendaLlena()) {
-            console.log("❌ ERROR: La agenda está llena. No se puede añadir más contactos.");
-            alert("❌ ERROR: La agenda está llena. No se puede añadir más contactos.");
+            console.log("❌ ERROR: La agenda esta llena. No se puede añadir mas contactos.");
         } else {
             this.contactos.push(c);
             console.log(`✅ Contacto "${c.nombre}" añadido correctamente.`);
@@ -64,7 +62,7 @@ class Agenda {
 
     listarContactos() {
         if (this.contactos.length === 0) {
-            const mensaje = "ℹ️ La agenda está vacía.";
+            const mensaje = "ℹ️ La agenda esta vacia.";
             console.log(mensaje);
             return;
         }
@@ -76,13 +74,27 @@ class Agenda {
      buscarContacto(nombre) {
         const contactoEncontrado = this.contactos.find(c => c.nombre.toLowerCase() === nombre.toLowerCase());
         if (contactoEncontrado) {
-            const mensaje = `✅ Contacto encontrado: Nombre: ${contactoEncontrado.nombre}, Teléfono: ${contactoEncontrado.telefono}`;
-            console.log(mensaje);
+            console.log(`✅ Contacto encontrado: Nombre: ${contactoEncontrado.nombre}, Teléfono: ${contactoEncontrado.telefono}`);
             
         } else {
-            const mensaje = `❌ Contacto no encontrado: No existe un contacto con el nombre "${nombre}".`;
-            console.log(mensaje);
+            console.log(`❌ Contacto no encontrado: No existe un contacto con el nombre "${nombre}".`);
         }
     }
 
+    eliminarContacto(c){
+        const nombreBuscado = c.nombre.toLowerCase();
+        const indiceContacto = this.contactos.findIndex(contacto => contacto.nombre.toLowerCase() === nombreBuscado);
+
+        if(indiceContacto !== -1){
+            this.contactos.splice(indiceContacto,1);
+            console.log(`Contacto eliminado: Nombre: ${c.nombre}, Teléfono: ${c.telefono}`);
+        } else {
+            console.log(`El contacto no existe en la agenda: Nombre: ${c.nombre}`);
+        }
+    }
+
+    huecosLibres(){
+        this.contactos.tamanoMaximo - this.contactos.length(); 
+    }
+    
 }
