@@ -29,8 +29,12 @@ class Contacto {
   }
 
   esIgual(otroContacto) {
-    return this.#nombre.toLowerCase() === otroContacto.nombre.toLowerCase();
+    return this.#nombre.toLowerCase() === otroContacto.#nombre.toLowerCase();
   }
+
+  toString() {
+        return `Nombre: ${this.#nombre}, Teléfono: ${this.#numero}`;
+    }
 }
 
 class Agenda {
@@ -50,7 +54,7 @@ class Agenda {
   aniadirContacto(c) {
     if (this.existeContacto(c)) {
       console.log(
-        `❌ ERROR: El contacto con el nombre "${c.nombre}" ya existe en la agenda.`
+        `❌ ERROR: El contacto con el nombre  ${c.toString()} ya existe en la agenda.`
       );
     } else if (this.agendaLlena()) {
       console.log(
@@ -58,7 +62,7 @@ class Agenda {
       );
     } else {
       this.contactos.push(c);
-      console.log(`✅ Contacto "${c.nombre}" añadido correctamente.`);
+      console.log(`✅ Contacto  ${c.toString()} añadido correctamente.`);
     }
   }
 
@@ -128,7 +132,7 @@ function menu() {
   const agenda = new Agenda(tamano);
 
   let opcion = '';
-  while ((opcion = '6')) {
+  while ((opcion = 6)) {
     opcion = parseInt(
       prompt(
         `\n--- Agenda Telefónica ---
@@ -142,11 +146,11 @@ function menu() {
       )
     );
     if (opcion === null) {
-      opcion = '6';
+      opcion = 6;
     }
 
     switch(opcion){
-        case '1' :
+        case 1 :
             //agregar contacto
             const nombre = prompt( `CREAR NUEVO CONTACTO: \nIntroduce el nombre del nuevo contacto: `);
             const telefono = prompt( `Introduce su numero de telefono: `);
@@ -160,11 +164,11 @@ function menu() {
                 }
                 break;
         
-        case '2':
+        case 2:
             //listar contactos
             agenda.listarContactos();
         
-        case '3':
+        case 3:
             //buscar contacto
             const nombreBusqueda = prompt(`Introduce el nombre del contacto que deseas buscar: `);
                 if (nombreBusqueda) {
@@ -173,7 +177,7 @@ function menu() {
                 existeContacto()
                 break;
 
-        case '4': 
+        case 4: 
         // eliminar contacto
                 const nombreEliminar = prompt("Introduce el nombre del contacto a eliminar:");
                 if (nombreEliminar) {
@@ -182,7 +186,7 @@ function menu() {
                 }
                 break;
         
-        case '5': 
+        case 5: 
         //  huecos libres 
                 const libres = agenda.huecosLibres();
                 if (agenda.agendaLlena()) {
@@ -194,7 +198,7 @@ function menu() {
                 }
                 break;
 
-        case '6': 
+        case 6: 
         // salir
                 alert("¡Gracias por usar la Agenda! 👋");
                 console.log("Saliendo de la agenda telefónica...");
