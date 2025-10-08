@@ -61,24 +61,31 @@ class Agenda {
   }
 
   aniadirContacto(c) {
+    let mensaje;
     if (this.existeContacto(c)) {
-      console.log(
-        `❌ ERROR: El contacto con el nombre  ${c.toString()} ya existe en la agenda.`
-      );
+      mensaje = 
+        `❌ ERROR: El contacto con el nombre  ${c.toString()} ya existe en la agenda.`;
+      //mostrar por pantalla y consola
+        console.log(mensaje);
+        alert(mensaje);
+
     } else if (this.agendaLlena()) {
-      console.log(
-        "❌ ERROR: La agenda esta llena. No se puede añadir mas contactos."
-      );
+      mensaje = `❌ ERROR: La agenda esta llena. No se puede añadir mas contactos.`;
+      console.log(mensaje);
+        alert(mensaje);
     } else {
       this.contactos.push(c);
-      console.log(`✅ Contacto  ${c.toString()} añadido correctamente.`);
+      mensaje = `✅ Contacto  ${c.toString()} añadido correctamente.`;
+      console.log(mensaje);
+      alert(mensaje);
     }
   }
 
   listarContactos() {
     if (this.contactos.length === 0) {
-      const mensaje = "ℹ️ La agenda esta vacia.";
+      let mensaje = "ℹ️ La agenda esta vacia.";
       console.log(mensaje);
+      alert(mensaje);
       return;
     }
 
@@ -89,24 +96,27 @@ class Agenda {
       console.log(contactoStr);
       lista += contactoStr + "\n";
     });
+    alert(lista);
   }
 
   buscarContacto(nombre) {
+    let mensaje = ``;
     const contactoEncontrado = this.contactos.find(
             (c) => c.getNombre().toLowerCase() === nombre.toLowerCase()
         );
     if (contactoEncontrado) {
-      console.log(
-        `✅ Contacto encontrado:  ${contactoEncontrado.toString()}}`
-      );
+      mensaje = `✅ Contacto encontrado:  ${contactoEncontrado.toString()}}`;
+      console.log(mensaje);
+      alert(mensaje)
     } else {
-      console.log(
-        `❌ Contacto no encontrado: No existe un contacto con el nombre "${nombre}".`
-      );
+      mensaje = `❌ Contacto no encontrado: No existe un contacto con el nombre "${nombre}".`
+      console.log(mensaje);
+      alert(mensaje);
     }
   }
 
   eliminarContacto(c) {
+      let mensaje = ``;    
     const nombreBuscado = c.getNombre().toLowerCase();
     const indiceContacto = this.contactos.findIndex(
       (contacto) => contacto.getNombre().toLowerCase() === nombreBuscado
@@ -114,11 +124,14 @@ class Agenda {
 
     if (indiceContacto !== -1) {
       this.contactos.splice(indiceContacto, 1);
-      console.log(
-        `Contacto eliminado: Nombre: ${c.getNombre()}, Teléfono: ${c.getNumero()}`
-      );
+      mensaje=
+        `Contacto eliminado: Nombre: ${c.getNombre()}, Teléfono: ${c.getNumero()}`;
+      console.log(mensaje);
+      alert(mensaje);
     } else {
-      console.log(`El contacto no existe en la agenda: Nombre: ${c.getNombre()}`);
+      mensaje = `El contacto no existe en la agenda: Nombre: ${c.getNombre()}`;
+      console.log(mensaje);
+      alert(mensaje);
     }
   }
 
@@ -137,9 +150,10 @@ let tamano = tamanoInput ? parseInt(tamanoInput) : 10;
 
   if (isNaN(tamano) || tamano <= 0) {
     tamano = 10;
-    console.log(
-      "Tamaño invalido o no especificado. Usando tamaño por defecto: 10"
-    );
+    let mensaje =       "Tamaño invalido o no especificado. Usando tamaño por defecto: 10";
+    console.log(mensaje);
+    alert(mensaje);
+
   }
 
   const agenda = new Agenda(tamano);
@@ -216,9 +230,10 @@ let tamano = tamanoInput ? parseInt(tamanoInput) : 10;
           const msgLlena =
             "✅ La agenda está completamente llena (0 huecos disponibles).";
           console.log(msgLlena);
-        } else {
+alert(msgLlena);        } else {
           const msgLibres = `ℹ️ Quedan ${libres} huecos libres en la agenda.`;
           console.log(msgLibres);
+          alert(msgLibres);
         }
         break;
 
